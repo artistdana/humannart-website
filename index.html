@@ -245,11 +245,19 @@ table.price{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
 .hero .acts .more-link{color:var(--ink)}
 @media (max-width:820px){.hero .acts{grid-column:auto;margin-top:8px}}
 /* & story + four steps */
-.amp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;margin:0 0 56px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.amp{display:grid;grid-template-columns:auto minmax(0,36em) auto;justify-content:start;gap:32px 48px;align-items:center;margin:0 0 56px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.amp .meet{width:88px;height:auto;display:block;overflow:visible;--frame:#D8D8D8}
+:root[data-theme="dark"] .amp .meet{--frame:#4A4850}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .amp .meet{--frame:#4A4850}}
+.amp .meet .fr{fill:none;stroke:var(--frame);stroke-width:8}
+.amp .meet .o{fill:#FBB63B;animation:meetO 7s ease-in-out infinite}
+.amp .meet .p{fill:#5D3D92;fill-opacity:.72;animation:meetP 7s ease-in-out infinite}
+@keyframes meetO{0%{transform:translate(-34px,10px);opacity:0}12%{transform:translate(-34px,10px);opacity:1}42%,84%{transform:none;opacity:1}100%{transform:translate(-34px,10px);opacity:0}}
+@keyframes meetP{0%{transform:translate(34px,-10px);opacity:0}12%{transform:translate(34px,-10px);opacity:1}42%,84%{transform:none;opacity:1}100%{transform:translate(34px,-10px);opacity:0}}
 .amp .glyph{font-size:clamp(72px,9vw,128px);line-height:.9;font-weight:300;color:var(--orange)}
 .amp p{margin:0;font-size:16px;max-width:36em}
 .amp p b{font-weight:500}
-@media (max-width:640px){.amp{grid-template-columns:1fr;gap:12px}}
+@media (max-width:640px){.amp{grid-template-columns:auto auto;justify-content:space-between;gap:12px}.amp p{grid-column:1 / -1}.amp .meet{width:64px;grid-row:1;grid-column:2;justify-self:end}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 72px}
 .steps div{border-top:2px solid var(--line);padding-top:16px}
 .steps div:last-child{border-top-color:var(--sc)}
@@ -322,7 +330,7 @@ footer.foot{margin-top:120px;border-top:2px solid var(--sc);background:color-mix
         <span class="lbl">About</span>
         <div class="body">
           <p class="statement">작가는 어딘가와 연결될 때 성장합니다. 휴먼앤아트는 대형 병원, 럭셔리 리조트, 기업, 문화 공간에서 16년간 작품을 걸고 전시를 기획해 온 경험으로 작가를 세상과 잇습니다.</p>
-          <div class="amp"><span class="glyph" aria-hidden="true">&amp;</span><p><b>우리는 작가와 세상 사이의 &amp;입니다.</b> 로고의 두 원이 겹치는 자리, 사람(Human)과 예술(Art)이 만나는 그곳이 휴먼앤아트가 일하는 자리입니다.</p></div>
+          <div class="amp"><span class="glyph" aria-hidden="true">&amp;</span><p><b>우리는 작가와 세상 사이의 &amp;입니다.</b> 로고의 두 원이 겹치는 자리, 사람(Human)과 예술(Art)이 만나는 그곳이 휴먼앤아트가 일하는 자리입니다.</p><svg class="meet" viewBox="0 0 150 222" role="img" aria-label="휴먼앤아트 로고의 두 원이 만나는 애니메이션"><rect class="fr" x="24" y="4" width="120" height="214"/><circle class="o" cx="52" cy="96" r="52"/><circle class="p" cx="112" cy="84" r="37"/></svg></div>
           <div class="steps">
             <div><small>01 RECORD</small><h4>기록</h4><p>아티스트 필름으로 작가의 세계를 한 편의 영상에 담습니다.</p></div>
             <div><small>02 LEARN</small><h4>배움</h4><p>AI 창작 교육과 에이전트 만들기로 작업의 영역을 넓힙니다.</p></div>
